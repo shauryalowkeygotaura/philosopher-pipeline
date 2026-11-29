@@ -931,6 +931,12 @@
       "theme": "self-mastery",
       "source": "groq",
       "added": "2026-09-20"
+    },
+    {
+      "quote": "The best fighter is the one who does not fight.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-11-29"
     }
   ],
   "henry david thoreau": [
@@ -1053,6 +1059,78 @@
       "theme": "self-mastery",
       "source": "groq",
       "added": "2026-11-22"
+    }
+  ],
+  "hannah arendt": [
+    {
+      "quote": "The most radical act of defiance is to think.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-11-29"
+    }
+  ],
+  "epicurus": [
+    {
+      "quote": "Death is nothing to us, for when we exist, death is not present, and when death is present, we do not exist.",
+      "theme": "mortality",
+      "source": "groq",
+      "added": "2026-11-29"
+    },
+    {
+      "quote": "It is not the death of a man that we should fear, but the fear of death.",
+      "theme": "mortality",
+      "source": "groq",
+      "added": "2026-11-29"
+    },
+    {
+      "quote": "It is not the man who has too little, but the man who has too much desire that is poor.",
+      "theme": "desire",
+      "source": "groq",
+      "added": "2026-11-29"
+    },
+    {
+      "quote": "The desire for wealth is the cause of all pain.",
+      "theme": "desire",
+      "source": "groq",
+      "added": "2026-11-29"
+    },
+    {
+      "quote": "Desire is the source of all suffering.",
+      "theme": "desire",
+      "source": "groq",
+      "added": "2026-11-29"
+    },
+    {
+      "quote": "The desire for honor is a false desire.",
+      "theme": "desire",
+      "source": "groq",
+      "added": "2026-11-29"
+    },
+    {
+      "quote": "It is not the man who has a short life who is in short supply of happiness, but the man who has a long life who is not content.",
+      "theme": "suffering",
+      "source": "groq",
+      "added": "2026-11-29"
+    }
+  ],
+  "boethius": [
+    {
+      "quote": "Desire is the most powerful of all the passions, and it is the cause of all mischief.",
+      "theme": "desire",
+      "source": "groq",
+      "added": "2026-11-29"
+    },
+    {
+      "quote": "The desire of the soul is to be in the presence of the good.",
+      "theme": "desire",
+      "source": "groq",
+      "added": "2026-11-29"
+    },
+    {
+      "quote": "Desire, when it is directed to the good, is the most noble of all passions.",
+      "theme": "desire",
+      "source": "groq",
+      "added": "2026-11-29"
     }
   ]
 }

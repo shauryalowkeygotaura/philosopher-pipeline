@@ -27,3 +27,4 @@
 - Boethius
 - Niccolo Machiavelli
 - Thomas Hobbes
+- David Hume
