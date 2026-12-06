@@ -1,28 +1,26 @@
 {
-  "checked_at": "2026-11-29T13:06:59Z",
-  "total_runway": 60,
+  "checked_at": "2026-12-06T13:02:41Z",
+  "total_runway": 67,
   "min_runway": 40,
-  "quotes_added": 12,
+  "quotes_added": 7,
   "promoted": [
-    "David Hume"
+    "Georg Wilhelm Friedrich Hegel"
   ],
   "starved": [
     "Baruch Spinoza",
-    "David Hume",
-    "Heraclitus",
+    "Georg Wilhelm Friedrich Hegel",
     "Niccolo Machiavelli",
-    "Søren Kierkegaard",
-    "Thomas Hobbes"
+    "Søren Kierkegaard"
   ],
   "tapped_out": [
     "Søren Kierkegaard",
     "Baruch Spinoza",
-    "Heraclitus",
     "Niccolo Machiavelli",
-    "Thomas Hobbes",
     "Fyodor Dostoevsky",
+    "Lao Tzu",
     "Henry David Thoreau",
     "Simone Weil",
+    "Hannah Arendt",
     "Ludwig Wittgenstein",
     "Franz Kafka",
     "Friedrich Nietzsche",
@@ -33,11 +31,13 @@
     "Arthur Schopenhauer",
     "Blaise Pascal",
     "Ralph Waldo Emerson",
+    "Boethius",
     "Voltaire",
     "Marcus Aurelius",
     "Jean-Paul Sartre",
     "Seneca",
-    "Immanuel Kant"
+    "Immanuel Kant",
+    "Epicurus"
   ],
   "rate_limited": false,
   "calls_used": 60,
@@ -45,16 +45,15 @@
   "per_philosopher": {
     "Søren Kierkegaard": 0,
     "Baruch Spinoza": 0,
-    "Lao Tzu": 1,
-    "Hannah Arendt": 1,
-    "Heraclitus": 0,
-    "Epicurus": 7,
-    "Boethius": 3,
+    "Heraclitus": 2,
     "Niccolo Machiavelli": 0,
-    "Thomas Hobbes": 0,
+    "Thomas Hobbes": 3,
+    "David Hume": 2,
     "Fyodor Dostoevsky": 1,
+    "Lao Tzu": 1,
     "Henry David Thoreau": 1,
     "Simone Weil": 1,
+    "Hannah Arendt": 1,
     "Ludwig Wittgenstein": 1,
     "Franz Kafka": 2,
     "Friedrich Nietzsche": 2,
@@ -65,11 +64,13 @@
     "Arthur Schopenhauer": 3,
     "Blaise Pascal": 3,
     "Ralph Waldo Emerson": 3,
+    "Boethius": 3,
     "Voltaire": 4,
     "Marcus Aurelius": 4,
     "Jean-Paul Sartre": 4,
     "Seneca": 4,
     "Immanuel Kant": 5,
-    "David Hume": 0
+    "Epicurus": 7,
+    "Georg Wilhelm Friedrich Hegel": 0
   }
 }

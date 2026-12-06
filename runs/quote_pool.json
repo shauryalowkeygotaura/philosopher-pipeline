@@ -1132,5 +1132,53 @@
       "source": "groq",
       "added": "2026-11-29"
     }
+  ],
+  "heraclitus": [
+    {
+      "quote": "No man ever steps in the same river twice.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-12-06"
+    },
+    {
+      "quote": "The road up and the road down are one and the same.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-12-06"
+    }
+  ],
+  "thomas hobbes": [
+    {
+      "quote": "The life of man is solitary, poor, nasty, brutish, and short.",
+      "theme": "mortality",
+      "source": "groq",
+      "added": "2026-12-06"
+    },
+    {
+      "quote": "The condition of man is a condition of war of all against all.",
+      "theme": "self-mastery",
+      "source": "groq",
+      "added": "2026-12-06"
+    },
+    {
+      "quote": "The fear of death is the most powerful of all the passions, and the most universal; it is the very cause of the great wars.",
+      "theme": "suffering",
+      "source": "groq",
+      "added": "2026-12-06"
+    }
+  ],
+  "david hume": [
+    {
+      "quote": "The mind is a theatre of ideas, and the ideas themselves are the only things that can be known.",
+      "theme": "self-mastery",
+      "source": "groq",
+      "added": "2026-12-06"
+    },
+    {
+      "quote": "The only thing that can be said of the future is that it is uncertain.",
+      "theme": "self-mastery",
+      "source": "groq",
+      "added": "2026-12-06"
+    }
   ]
 }

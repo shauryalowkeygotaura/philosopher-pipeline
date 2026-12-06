@@ -28,3 +28,4 @@
 - Niccolo Machiavelli
 - Thomas Hobbes
 - David Hume
+- Georg Wilhelm Friedrich Hegel
