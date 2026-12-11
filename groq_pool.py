@@ -211,6 +211,13 @@ MIN_MAX_TOKENS = 500
 # quotes back, and a retry that misses by three tokens costs another round trip.
 TOKEN_SHRINK_MARGIN = 256
 
+# A shrunk reply below this fraction of what the caller asked for is not worth
+# sending: the answer comes back cut off. Measured 2026-12-11 in nightcrew: qwen's
+# OTPM of 1000 shrank a 4500-token coder request 8 times to 905, and the coder
+# returned an empty code block while gpt-oss-20b (next in line) was never tried.
+# Below the floor, the pool moves to the next model instead.
+MIN_USEFUL_FRACTION = 0.5
+
 MAX_THROTTLE_WAIT = 90.0    # seconds; longer is not worth blocking a job on
 MAX_THROTTLE_RETRIES = 4
 
@@ -408,6 +415,9 @@ def _groq_chat(
 
     for model in tier:
         attempt = 0
+        # Each model starts from the caller's full budget: a cut made for one
+        # model's limit must not shrink the next model's reply.
+        budget = max(max_tokens, MIN_MAX_TOKENS)
         while True:
             try:
                 resp = active.chat.completions.create(
@@ -441,6 +451,16 @@ def _groq_chat(
                         # the retry lands under the limit on the first try.
                         target = max(MIN_MAX_TOKENS,
                                      budget - (requested - limit) - TOKEN_SHRINK_MARGIN)
+                        # An OUTPUT-per-minute cap limits max_tokens itself,
+                        # so jump straight to it instead of nibbling the
+                        # overshoot off one retry at a time.
+                        if "output tokens per minute" in str(e).lower():
+                            target = min(target, max(MIN_MAX_TOKENS, limit - TOKEN_SHRINK_MARGIN // 4))
+                        if target < max_tokens * MIN_USEFUL_FRACTION:
+                            log.warning(
+                                "groq_pool: %s can only take max_tokens=%d of the %d "
+                                "asked; trying the next model.", model, target, max_tokens)
+                            target = budget  # fall through to the next model
                         if target < budget:
                             log.warning(
                                 "groq_pool: %s rejected %d tokens against a "
@@ -466,6 +486,16 @@ def _groq_chat(
                     if owns_client and _rotate_key(reason):
                         active = get_client()
                         continue
+                    # Groq's daily token quota (TPD) is per MODEL, so a spent
+                    # gpt-oss-120b leaves gpt-oss-20b and qwen untouched. Until
+                    # 2026-12-11 this raised here and paused nightcrew's whole
+                    # build with two other models still fresh. Next model first;
+                    # the caller still sees the daily error if every one is spent.
+                    if is_daily_limit(e):
+                        log.warning("groq_pool: %s %s on every key; trying the next model.",
+                                    model, reason)
+                        last = e
+                        break
                 # A per-minute throttle is backpressure, not failure. Never
                 # rotate a key for it: that burns the capacity the spare key
                 # was added to provide, over a wait of a couple of seconds.
