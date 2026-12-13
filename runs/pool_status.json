@@ -1,22 +1,21 @@
 {
-  "checked_at": "2026-12-06T13:02:41Z",
-  "total_runway": 67,
+  "checked_at": "2026-12-13T18:58:34Z",
+  "total_runway": 73,
   "min_runway": 40,
-  "quotes_added": 7,
+  "quotes_added": 6,
   "promoted": [
-    "Georg Wilhelm Friedrich Hegel"
+    "Marcus Tullius Cicero"
   ],
   "starved": [
     "Baruch Spinoza",
     "Georg Wilhelm Friedrich Hegel",
-    "Niccolo Machiavelli",
+    "Marcus Tullius Cicero",
     "Søren Kierkegaard"
   ],
   "tapped_out": [
     "Søren Kierkegaard",
     "Baruch Spinoza",
-    "Niccolo Machiavelli",
-    "Fyodor Dostoevsky",
+    "Georg Wilhelm Friedrich Hegel",
     "Lao Tzu",
     "Henry David Thoreau",
     "Simone Weil",
@@ -26,12 +25,15 @@
     "Friedrich Nietzsche",
     "Epictetus",
     "Michel de Montaigne",
+    "Heraclitus",
+    "David Hume",
     "Albert Camus",
     "Simone de Beauvoir",
     "Arthur Schopenhauer",
     "Blaise Pascal",
     "Ralph Waldo Emerson",
     "Boethius",
+    "Thomas Hobbes",
     "Voltaire",
     "Marcus Aurelius",
     "Jean-Paul Sartre",
@@ -45,11 +47,9 @@
   "per_philosopher": {
     "Søren Kierkegaard": 0,
     "Baruch Spinoza": 0,
-    "Heraclitus": 2,
-    "Niccolo Machiavelli": 0,
-    "Thomas Hobbes": 3,
-    "David Hume": 2,
-    "Fyodor Dostoevsky": 1,
+    "Niccolo Machiavelli": 4,
+    "Georg Wilhelm Friedrich Hegel": 0,
+    "Fyodor Dostoevsky": 3,
     "Lao Tzu": 1,
     "Henry David Thoreau": 1,
     "Simone Weil": 1,
@@ -59,18 +59,21 @@
     "Friedrich Nietzsche": 2,
     "Epictetus": 2,
     "Michel de Montaigne": 2,
+    "Heraclitus": 2,
+    "David Hume": 2,
     "Albert Camus": 3,
     "Simone de Beauvoir": 3,
     "Arthur Schopenhauer": 3,
     "Blaise Pascal": 3,
     "Ralph Waldo Emerson": 3,
     "Boethius": 3,
+    "Thomas Hobbes": 3,
     "Voltaire": 4,
     "Marcus Aurelius": 4,
     "Jean-Paul Sartre": 4,
     "Seneca": 4,
     "Immanuel Kant": 5,
     "Epicurus": 7,
-    "Georg Wilhelm Friedrich Hegel": 0
+    "Marcus Tullius Cicero": 0
   }
 }

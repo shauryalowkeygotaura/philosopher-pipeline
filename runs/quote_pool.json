@@ -97,6 +97,18 @@
       "theme": "time",
       "source": "groq",
       "added": "2026-11-12"
+    },
+    {
+      "quote": "The greatest happiness is to know that you are a good man, and that you are a good man because you have made yourself a good man.",
+      "theme": "self-mastery",
+      "source": "groq",
+      "added": "2026-12-13"
+    },
+    {
+      "quote": "The more I love humanity, the less I love myself.",
+      "theme": "self-mastery",
+      "source": "groq",
+      "added": "2026-12-13"
     }
   ],
   "franz kafka": [
@@ -1179,6 +1191,32 @@
       "theme": "self-mastery",
       "source": "groq",
       "added": "2026-12-06"
+    }
+  ],
+  "niccolo machiavelli": [
+    {
+      "quote": "The first method for estimating the intelligence of a ruler is to look at the men he has around him.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-12-13"
+    },
+    {
+      "quote": "A prince who wants to be respected must be feared, but not hated.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-12-13"
+    },
+    {
+      "quote": "The best fortress is a well-ordered army.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-12-13"
+    },
+    {
+      "quote": "A prince must be a fox to recognize traps and a lion to frighten wolves.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-12-13"
     }
   ]
 }

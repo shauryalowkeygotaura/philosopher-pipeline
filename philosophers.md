@@ -29,3 +29,4 @@
 - Thomas Hobbes
 - David Hume
 - Georg Wilhelm Friedrich Hegel
+- Marcus Tullius Cicero
