@@ -1218,5 +1218,13 @@
       "source": "groq",
       "added": "2026-12-13"
     }
+  ],
+  "georg wilhelm friedrich hegel": [
+    {
+      "quote": "The notion of time is the notion of the finite.",
+      "theme": "time",
+      "source": "groq",
+      "added": "2026-12-20"
+    }
   ]
 }
