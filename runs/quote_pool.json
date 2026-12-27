@@ -935,6 +935,12 @@
       "theme": "desire",
       "source": "groq",
       "added": "2026-09-20"
+    },
+    {
+      "quote": "The mind is the image of the body.",
+      "theme": "desire",
+      "source": "groq",
+      "added": "2026-12-27"
     }
   ],
   "lao tzu": [
@@ -949,6 +955,24 @@
       "theme": "defiance",
       "source": "groq",
       "added": "2026-11-29"
+    },
+    {
+      "quote": "He who conquers others is strong; he who conquers himself is mighty.",
+      "theme": "defiance",
+      "source": "groq",
+      "added": "2026-12-27"
+    },
+    {
+      "quote": "The journey of a thousand miles begins with one step.",
+      "theme": "self-mastery",
+      "source": "groq",
+      "added": "2026-12-27"
+    },
+    {
+      "quote": "The wise man is like water, which nourishes all things without competing.",
+      "theme": "self-mastery",
+      "source": "groq",
+      "added": "2026-12-27"
     }
   ],
   "henry david thoreau": [
