@@ -936,6 +936,10 @@ def ensure_audited(
 # Selection
 # ---------------------------------------------------------------------------
 
+class NoCleanQuote(RuntimeError):
+    """Every quote known for this philosopher was rejected by the audit."""
+
+
 def _lru_replay(pool_rows: list[dict[str, Any]], used_quotes: Sequence[str]) -> dict[str, Any]:
     """Pick the pool quote whose last use is furthest back.
 
@@ -1089,10 +1093,13 @@ def select_quote(
         )
 
     # 4. floor: replay the least-recently-used quote
-    chosen = _lru_replay(
-        _screen(philosopher, pool_rows, pool_path) or pool_rows,
-        used_quotes,
-    )
+    #    Never a quote the audit rejected: on 2026-12-29 a `or pool_rows` here
+    #    served a line under Hannah Arendt that the audit had just blocked.
+    #    An audit outage still replays, because _screen keeps unaudited rows.
+    clean = _screen(philosopher, pool_rows, pool_path)
+    if not clean:
+        raise NoCleanQuote(f"no quote for {philosopher} passed the audit")
+    chosen = _lru_replay(clean, used_quotes)
     log.warning(
         "select_quote: REPLAYING least-recently-used quote for %s.", philosopher,
     )

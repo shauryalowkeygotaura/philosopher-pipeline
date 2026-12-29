@@ -646,7 +646,17 @@ def test_select_quote_drops_row_the_audit_skipped(monkeypatch, tmp_path):
     monkeypatch.setattr(quotes, "pick_theme", lambda *a, **k: "time")
     # Audit answers for row 1 (blocked) but skips row 2.
     monkeypatch.setattr(quotes, "audit_quotes", lambda c: [{"author": "unknown", "strength": 3}, None])
-    got = quotes.select_quote("Ralph Waldo Emerson", [], pool_path=pool, allow_generation=False)
-    # Nothing servable fresh -> must land on the replay floor, flagged reframed.
-    assert got["reframed"] is True
-    assert not got["quote"].startswith("The greatest discovery")
+    # Neither the blocked row nor the skipped one may publish.
+    with pytest.raises(quotes.NoCleanQuote):
+        quotes.select_quote("Ralph Waldo Emerson", [], pool_path=pool, allow_generation=False)
+
+
+def test_select_quote_never_replays_a_rejected_quote(monkeypatch, tmp_path):
+    pool = tmp_path / "quote_pool.json"
+    pool.write_text(json.dumps({"hannah arendt": [
+        {"quote": "The most radical act of defiance is to think.", "theme": "defiance", "source": "groq"},
+    ]}), encoding="utf-8")
+    monkeypatch.setattr("fetcher.PHILOSOPHER_QUOTES", {}, raising=False)
+    monkeypatch.setattr(quotes, "audit_quotes", lambda c: [{"author": "Albert Camus", "strength": 8}])
+    with pytest.raises(quotes.NoCleanQuote):
+        quotes.select_quote("Hannah Arendt", [], pool_path=pool, allow_generation=False)

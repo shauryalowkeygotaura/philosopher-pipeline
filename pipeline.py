@@ -104,6 +104,8 @@ KINETIC_INTRO = float(os.getenv("KINETIC_INTRO", "1.5"))
 # a single dead video in --single mode produced "No reels generated" and an
 # empty run (observed 2026-05-30). The failed URL is blacklisted by
 # _download_audio, so retries pick a different vibe-matched track.
+# --single: how many philosophers to try before giving up on the slot.
+SINGLE_CANDIDATES = 6
 SONG_RETRY_LIMIT = int(os.getenv("SONG_RETRY_LIMIT", "4"))
 
 # Hooks rotate by post_count so the same opening line never repeats per
@@ -285,7 +287,9 @@ def main(upload_now=True, single=False, generate_only=False):
             philosophers,
             key=lambda p: (runways[p] <= 0, state.get_philosopher(p)["post_count"]),
         )
-        philosophers = ranked[:1]
+        # One reel per slot; the rest are stand-ins if the first has no quote
+        # that passes the audit (or fails on assets).
+        philosophers = ranked[:SINGLE_CANDIDATES]
         chosen = philosophers[0]
         log.info("Running in --single mode. Selected %s (runway=%d, posts=%d)",
                  chosen, runways[chosen], state.get_philosopher(chosen)["post_count"])
@@ -294,6 +298,8 @@ def main(upload_now=True, single=False, generate_only=False):
                       "REPLAY. Run scripts/maintain_pool.py.")
 
     for philosopher in philosophers:
+        if single and generated:
+            break
         log.info("== %s ==", philosopher)
         phil_state = state.get_philosopher(philosopher)
 
