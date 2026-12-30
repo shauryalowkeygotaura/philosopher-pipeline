@@ -245,10 +245,22 @@
   "passed": false,
   "strength": 3
  },
+ "the limits of my language mean the limits of my world": {
+  "author": "Ludwig Wittgenstein",
+  "claimed": "Ludwig Wittgenstein",
+  "passed": true,
+  "strength": 8
+ },
  "the most beautiful thing we can experience is the mysterious": {
   "author": "Friedrich Nietzsche",
   "claimed": "Friedrich Nietzsche",
   "passed": true,
+  "strength": 8
+ },
+ "the most radical act of defiance is to think": {
+  "author": "Albert Camus",
+  "claimed": "Hannah Arendt",
+  "passed": false,
   "strength": 8
  },
  "the mystery of human existence lies not in just staying alive but in finding something to live for": {
