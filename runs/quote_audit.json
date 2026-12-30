@@ -155,6 +155,12 @@
   "passed": false,
   "strength": 3
  },
+ "no man ever steps in the same river twice": {
+  "author": "Heraclitus",
+  "claimed": "Heraclitus",
+  "passed": true,
+  "strength": 9
+ },
  "nothing is more seductive for man than freedom of conscience": {
   "author": "Friedrich Nietzsche",
   "claimed": "Fyodor Dostoevsky",
@@ -310,6 +316,12 @@
   "claimed": "Ralph Waldo Emerson",
   "passed": false,
   "strength": 3
+ },
+ "the road up and the road down are one and the same": {
+  "author": "Antoine de Saint-Exupéry",
+  "claimed": "Heraclitus",
+  "passed": false,
+  "strength": 7
  },
  "the unconditioned causality of freedom is outside time": {
   "author": "Immanuel Kant",
