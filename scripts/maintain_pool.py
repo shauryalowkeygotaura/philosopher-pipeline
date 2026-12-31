@@ -55,11 +55,14 @@ STATUS_PATH = _ROOT / "runs" / "pool_status.json"
 
 
 def runway(philosopher: str, state: dict, pool: dict) -> int:
-    """Unpublished quotes available to this philosopher right now."""
+    """Unpublished quotes this philosopher can still publish. One the audit blocked is not stock (pipeline.py counts the same way)."""
     key = philosopher.lower()
     rows = [{"quote": q} for q in PHILOSOPHER_QUOTES.get(key, [])] + pool.get(key, [])
     used = quotes.canon_set(state.get(philosopher, {}).get("used_quotes", []))
-    return sum(1 for r in rows if quotes.canon(r["quote"]) not in used)
+    audit = quotes.load_audit()
+    return sum(1 for r in rows
+               if quotes.canon(r["quote"]) not in used
+               and audit.get(quotes.canon(r["quote"]), {}).get("passed", True))
 
 
 class _Budget:
