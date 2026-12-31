@@ -160,6 +160,7 @@ jobs:
       - name: Commit updated state
         if: always()
         run: |
+          set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # upload_ledger.jsonl and quote_pool.json were MISSING here until
@@ -173,7 +174,17 @@ jobs:
           # very first run is exactly the ledger/pool files we are adding.
           git add state.json runs/
           git diff --cached --quiet || git commit -m "chore: update state + run metrics [skip ci]"
-          git push
+          # A push to master while this ran refuses ours, and the record made here would be gone with the machine.
+          for try in 1 2 3; do
+            git push -q origin HEAD:master && exit 0
+            if ! git pull -q --rebase --autostash origin master; then
+              # Both sides changed the same file. Ours is taken whole: a line merge could leave broken JSON.
+              git diff --name-only --diff-filter=U | xargs -r git checkout --theirs --
+              git add -u
+              GIT_EDITOR=true git rebase --continue
+            fi
+          done
+          echo "::error::this run is not recorded: its quote and its post are unknown to the next run"; exit 1
 
       - name: Save updated Instagram session
         if: always()

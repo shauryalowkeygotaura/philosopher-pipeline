@@ -72,12 +72,23 @@ jobs:
 
       - name: Commit the restocked pool
         run: |
+          set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # philosophers.md changes only when a promotion happened.
           git add philosophers.md runs/
           git diff --cached --quiet || git commit -m "chore: restock quote pool [skip ci]"
-          git push
+          # A push to master while this ran refuses ours, and the record made here would be gone with the machine.
+          for try in 1 2 3; do
+            git push -q origin HEAD:master && exit 0
+            if ! git pull -q --rebase --autostash origin master; then
+              # Both sides changed the same file. Ours is taken whole: a line merge could leave broken JSON.
+              git diff --name-only --diff-filter=U | xargs -r git checkout --theirs --
+              git add -u
+              GIT_EDITOR=true git rebase --continue
+            fi
+          done
+          echo "::error::the restocked pool was not saved"; exit 1
 
       # One notification channel for BOTH failure shapes: the pool starved, or
       # the run never completed. A silently-failing maintenance job is the same
