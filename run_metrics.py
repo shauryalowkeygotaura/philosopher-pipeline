@@ -6,7 +6,7 @@ raw.githubusercontent and the GitHub Actions workflow commits it each run.
 
     status: ok       posted/generated at least one reel
             degraded  ran clean but produced nothing new
-            error     unhandled exception bubbled out
+            error     unhandled exception bubbled out, or a reel was made but not posted
 """
 from __future__ import annotations
 
