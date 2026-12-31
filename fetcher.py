@@ -41,7 +41,7 @@ HEADERS = {
 # direct images.metmuseum.org CDN URL with no Cloudflare bot challenge.
 # Different host from Wikimedia so it gives the pipeline a second independent
 # source when commons.wikimedia.org rate-limits us.
-MET_SEARCH_API = "https://collectionapi.metmuseum.org/public/collection/v1/search"
+MET_SEARCH_API = "https://collectionapi.metmuseum.org/public/collection/v1.1/search"  # v1 search was retired 2026-10-01 (410)
 MET_OBJECT_API = "https://collectionapi.metmuseum.org/public/collection/v1/objects"
 MET_QUERIES = [
     "renaissance",
@@ -541,7 +541,8 @@ def _fetch_paintings_met(count, used_set, seen_urls, cache_dir):
         if len(collected) >= count:
             break
         try:
-            params = {"q": query, "hasImages": "true", "medium": "Paintings"}
+            params = {"q": query, "hasImages": "true", "medium": "Paintings",
+                      "limit": 100}
             resp = _polite_get(MET_SEARCH_API, params=params, pre_sleep=0.4)
             object_ids = resp.json().get("objectIDs") or []
         except Exception as e:

@@ -706,7 +706,7 @@ def request_candidates(
                 {"role": "system", "content": _GENERATE_SYSTEM_PROMPT},
                 {"role": "user", "content": "\n\n".join(parts)},
             ],
-            max_tokens=700,
+            max_tokens=1500,  # 700 truncated the JSON once the model reasoned (400)
             temperature=0.4,  # low: we want recall, not invention
             response_format={"type": "json_object"},
         )
