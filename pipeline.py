@@ -44,7 +44,7 @@ from composer import (
     compose_kinetic_letterbox, compose_kinetic_v2,
 )
 from scheduler import schedule_uploads
-from uploader import upload_reel
+from uploader import LoginRefused, upload_reel
 import bandit
 import run_metrics
 
@@ -475,6 +475,7 @@ def main(upload_now=True, single=False, generate_only=False):
             "quote": quote,
             "theme": theme,
             "slug": slug,
+            "state_before": phil_state,
         })
         log.info("  Reel ready: %s", mp4_path)
 
@@ -513,6 +514,9 @@ def main(upload_now=True, single=False, generate_only=False):
                 log.info("  Uploaded %s", reel["philosopher"])
             except Exception as e:
                 log.error("  Upload failed for %s: %s", reel["philosopher"], e)
+                if isinstance(e, LoginRefused):
+                    # Certainly not posted: its quote, song and pictures stay unused.
+                    state.restore_philosopher(reel["philosopher"], reel["state_before"])
     else:
         log.info("Scheduling %d reels...", len(generated))
         schedule_uploads(generated, upload_reel)
@@ -520,8 +524,9 @@ def main(upload_now=True, single=False, generate_only=False):
     loop = close_the_loop(HOOKS)
 
     who = ", ".join(r["philosopher"] for r in generated)
+    failed = len(generated) - uploaded if upload_now and not generate_only else 0
     run_metrics.write(
-        mode=STYLE, status="ok",
+        mode=STYLE, status="error" if failed else "ok",
         summary=(f"Generated {len(generated)} {STYLE} reel(s) ({who})"
                  + (f", uploaded {uploaded}" if upload_now else " (not uploaded)")),
         metrics={"generated": len(generated), "uploaded": uploaded,
@@ -532,6 +537,9 @@ def main(upload_now=True, single=False, generate_only=False):
         budgets={"edge_tts": {"note": "free, no key"},
                  "groq": {"note": "free tier (slogan generation)"}},
     )
+    if failed:
+        # 13 runs from 2026-11-10 to 2026-11-12 posted nothing and were green.
+        sys.exit(f"{failed} reel(s) made but not posted.")
 
 
 def _philosopher_slug(name):

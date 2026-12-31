@@ -40,6 +40,10 @@ def _load_dotenv() -> None:
             os.environ.setdefault(key, value)
 
 
+class LoginRefused(ValueError):
+    """Instagram refused the login, so nothing can have been posted. Any other upload error may come after the post went live."""
+
+
 # ── Client factory ─────────────────────────────────────────────────────────────
 def _get_client():
     """Return the lazily-initialised, logged-in instagrapi Client singleton."""
@@ -104,10 +108,13 @@ def upload_reel(
         True on success.
 
     Raises:
-        ValueError: If credentials are missing.
+        LoginRefused: If Instagram refuses the login or credentials are missing.
         Exception:  Any instagrapi error (pipeline handles retry).
     """
-    cl = _get_client()
+    try:
+        cl = _get_client()
+    except Exception as e:
+        raise LoginRefused(str(e)) from e
     thumbnail = Path(jpg_path) if jpg_path and Path(jpg_path).exists() else None
     media = cl.clip_upload(Path(mp4_path), caption=caption, thumbnail=thumbnail)
     _record_to_ledger(media, mp4_path, caption, meta)

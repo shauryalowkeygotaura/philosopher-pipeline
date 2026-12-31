@@ -40,6 +40,7 @@ MOCK_IMAGE_INFO = {
                     "url": "https://upload.wikimedia.org/test.jpg",
                     "width": 600,
                     "height": 800,
+                    "extmetadata": {"License": {"value": "pd"}},
                 }]
             }
         }
@@ -64,6 +65,7 @@ MOCK_PAINTING_INFO = {
                     "thumburl": "https://upload.wikimedia.org/thumb/painting1.jpg/1200px.jpg",
                     "width": 1200,
                     "height": 1500,
+                    "extmetadata": {"License": {"value": "cc0"}},
                 }]
             }
         }
@@ -471,3 +473,30 @@ def test_composer_requires_an_explicit_slogan():
     from composer import compose_kinetic_v2
     with pytest.raises(ValueError):
         compose_kinetic_v2(["img.jpg"], "q", "Voltaire", "out.mp4", "font.ttf")
+
+
+# Licence tests
+
+@pytest.mark.parametrize("licence,used", [
+    ("pd", True), ("cc0", True), ("cc-by-4.0", False), ("cc-by-sa-3.0", False), (None, False),
+])
+def test_only_pictures_that_need_no_credit_are_used(tmp_path, monkeypatch, licence, used):
+    """2026-12-31: 17 of the first 30 Commons results for Sartre were CC BY or BY-SA, and the captions credit nobody."""
+    import fetcher
+    info = {"url": "https://upload.wikimedia.org/a.jpg", "width": 900, "height": 900,
+            "extmetadata": {"License": {"value": licence}} if licence else {}}
+    asked = []
+
+    def get(url, params=None, **k):
+        asked.append(params or {})
+        r = MagicMock(content=b"jpg")
+        r.json.return_value = {"query": {
+            "search": [{"title": "File:A.jpg"}], "categorymembers": [{"title": "File:A.jpg"}],
+            "pages": {"1": {"imageinfo": [info]}}}}
+        return r
+    monkeypatch.setattr(fetcher, "_polite_get", get)
+    monkeypatch.setattr(fetcher, "_is_cloud_only", lambda p: False)
+    assert bool(fetch_portraits("Voltaire", 1, [], tmp_path / "a")) is used
+    (tmp_path / "b").mkdir()
+    assert bool(fetcher._fetch_paintings_wikimedia(1, set(), set(), tmp_path / "b")) is used
+    assert any("extmetadata" in p.get("iiprop", "") for p in asked)

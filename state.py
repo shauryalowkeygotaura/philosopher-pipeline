@@ -80,6 +80,12 @@ class StateManager:
         entry["last_generated"] = date.today().isoformat()
         self.save(data)
 
+    def restore_philosopher(self, name, entry):
+        """Put back an entry read with get_philosopher: the reel made from it was never posted."""
+        data = self._ensure_loaded()
+        data[name] = copy.deepcopy(entry)
+        self.save(data)
+
     def blacklist_song(self, url: str) -> None:
         data = self._ensure_loaded()
         data.setdefault("_blacklisted_songs", [])
