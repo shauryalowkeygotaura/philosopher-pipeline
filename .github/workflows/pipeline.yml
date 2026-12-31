@@ -72,15 +72,15 @@ jobs:
         uses: actions/cache@v4
         with:
           path: cache/photos
-          key: photo-${{ runner.os }}
-          restore-keys: photo-${{ runner.os }}-
+          key: photo-pd-${{ runner.os }}      # "-pd": the older cache holds pictures that need a credit
+          restore-keys: photo-pd-${{ runner.os }}-
 
       - name: Restore paintings cache
         uses: actions/cache@v4
         with:
           path: cache/paintings
-          key: paintings-${{ runner.os }}
-          restore-keys: paintings-${{ runner.os }}-
+          key: paintings-pd-${{ runner.os }}
+          restore-keys: paintings-pd-${{ runner.os }}-
 
       - name: Restore Instagram session
         run: |

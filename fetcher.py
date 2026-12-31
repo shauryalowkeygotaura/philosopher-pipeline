@@ -417,11 +417,19 @@ def _wikimedia_imageinfo(title):
     """
     params = {
         "action": "query", "titles": title, "prop": "imageinfo",
-        "iiprop": "url|size", "iiurlwidth": str(WIKIMEDIA_THUMB_WIDTH),
+        "iiprop": "url|size|extmetadata",
+        "iiextmetadatafilter": "License", "iiurlwidth": str(WIKIMEDIA_THUMB_WIDTH),
         "format": "json",
     }
     resp = _polite_get(WIKIMEDIA_API, params=params, pre_sleep=WIKIMEDIA_INFO_SLEEP)
     return resp.json().get("query", {}).get("pages", {})
+
+
+def _is_free(info):
+    """Public domain or CC0 only. Commons also holds CC BY and BY-SA files, which need a credit
+    the captions do not give; a file that states no licence is left out too."""
+    licence = str(((info.get("extmetadata") or {}).get("License") or {}).get("value") or "").lower()
+    return licence == "cc0" or licence == "pd" or licence.startswith("pd-")
 
 
 def _pick_image_url(info):
@@ -487,6 +495,8 @@ def fetch_portraits(philosopher, count, used_portraits, cache_dir):
                 if not infos:
                     continue
                 info = infos[0]
+                if not _is_free(info):
+                    continue
                 w, h = info.get("width", 0), info.get("height", 0)
                 if w < 400 or h < 400:
                     continue
@@ -626,6 +636,8 @@ def _fetch_paintings_wikimedia(count, used_set, seen_urls, cache_dir):
                 if not infos:
                     continue
                 info = infos[0]
+                if not _is_free(info):
+                    continue
                 w, h = info.get("width", 0), info.get("height", 0)
                 if w < 600 or h < 600:
                     continue
