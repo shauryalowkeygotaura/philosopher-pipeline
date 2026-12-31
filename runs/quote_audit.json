@@ -47,11 +47,23 @@
   "passed": false,
   "strength": 8
  },
+ "death is nothing to us for when we exist death is not present and when death is present we do not exist": {
+  "author": "Epicurus",
+  "claimed": "Epicurus",
+  "passed": true,
+  "strength": 8
+ },
  "desire is the faculty of desiring something so far as it is in our power": {
   "author": "Immanuel Kant",
   "claimed": "Immanuel Kant",
   "passed": true,
   "strength": 6
+ },
+ "desire is the source of all suffering": {
+  "author": "Epicurus",
+  "claimed": "Epicurus",
+  "passed": true,
+  "strength": 7
  },
  "freedom is what you do with what has been done to you": {
   "author": "Jean-Paul Sartre",
@@ -95,10 +107,28 @@
   "passed": true,
   "strength": 8
  },
+ "it is not the death of a man that we should fear but the fear of death": {
+  "author": "Marcus Aurelius",
+  "claimed": "Epicurus",
+  "passed": false,
+  "strength": 9
+ },
+ "it is not the man who has a short life who is in short supply of happiness but the man who has a long life who is not content": {
+  "author": "Epicurus",
+  "claimed": "Epicurus",
+  "passed": true,
+  "strength": 7
+ },
  "it is not the man who has little but the man who is not content with what he has who is truly poor": {
   "author": "Confucius",
   "claimed": "Seneca",
   "passed": false,
+  "strength": 7
+ },
+ "it is not the man who has too little but the man who has too much desire that is poor": {
+  "author": "Epicurus",
+  "claimed": "Epicurus",
+  "passed": true,
   "strength": 7
  },
  "kind words do not cost much yet they accomplish much": {
@@ -220,6 +250,18 @@
   "claimed": "Seneca",
   "passed": false,
   "strength": 9
+ },
+ "the desire for honor is a false desire": {
+  "author": "Epicurus",
+  "claimed": "Epicurus",
+  "passed": true,
+  "strength": 7
+ },
+ "the desire for wealth is the cause of all pain": {
+  "author": "Epicurus",
+  "claimed": "Epicurus",
+  "passed": true,
+  "strength": 7
  },
  "the eternal silence of these infinite spaces frightens me": {
   "author": "Rainer Maria Rilke",
