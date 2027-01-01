@@ -5,6 +5,18 @@
   "passed": true,
   "strength": 6
  },
+ "a prince must be a fox to recognize traps and a lion to frighten wolves": {
+  "author": "Niccolò Machiavelli",
+  "claimed": "Niccolo Machiavelli",
+  "passed": true,
+  "strength": 8
+ },
+ "a prince who wants to be respected must be feared but not hated": {
+  "author": "Niccolò Machiavelli",
+  "claimed": "Niccolo Machiavelli",
+  "passed": true,
+  "strength": 8
+ },
  "above all don t lie to yourself the man who lies to himself and listens to his own lie comes to a point where he cannot distinguish the truth": {
   "author": "Friedrich Nietzsche",
   "claimed": "Fyodor Dostoevsky",
@@ -59,11 +71,23 @@
   "passed": true,
   "strength": 6
  },
+ "desire is the most powerful of all the passions and it is the cause of all mischief": {
+  "author": "Epictetus",
+  "claimed": "Boethius",
+  "passed": false,
+  "strength": 5
+ },
  "desire is the source of all suffering": {
   "author": "Epicurus",
   "claimed": "Epicurus",
   "passed": true,
   "strength": 7
+ },
+ "desire when it is directed to the good is the most noble of all passions": {
+  "author": "Aristotle",
+  "claimed": "Boethius",
+  "passed": false,
+  "strength": 6
  },
  "freedom is what you do with what has been done to you": {
   "author": "Jean-Paul Sartre",
@@ -245,6 +269,12 @@
   "passed": true,
   "strength": 8
  },
+ "the best fortress is a well ordered army": {
+  "author": "Niccolò Machiavelli",
+  "claimed": "Niccolo Machiavelli",
+  "passed": true,
+  "strength": 7
+ },
  "the best revenge is to be unlike the one who has harmed you": {
   "author": "Marcus Aurelius",
   "claimed": "Seneca",
@@ -263,11 +293,23 @@
   "passed": true,
   "strength": 7
  },
+ "the desire of the soul is to be in the presence of the good": {
+  "author": "Aristotle",
+  "claimed": "Boethius",
+  "passed": false,
+  "strength": 6
+ },
  "the eternal silence of these infinite spaces frightens me": {
   "author": "Rainer Maria Rilke",
   "claimed": "Blaise Pascal",
   "passed": false,
   "strength": 7
+ },
+ "the first method for estimating the intelligence of a ruler is to look at the men he has around him": {
+  "author": "Niccolò Machiavelli",
+  "claimed": "Niccolo Machiavelli",
+  "passed": true,
+  "strength": 8
  },
  "the greatest power is to be the master of oneself": {
   "author": "Lao Tzu",
