@@ -281,6 +281,12 @@
   "passed": false,
   "strength": 9
  },
+ "the condition of man is a condition of war of all against all": {
+  "author": "Thomas Hobbes",
+  "claimed": "Thomas Hobbes",
+  "passed": true,
+  "strength": 8
+ },
  "the desire for honor is a false desire": {
   "author": "Epicurus",
   "claimed": "Epicurus",
@@ -303,6 +309,12 @@
   "author": "Rainer Maria Rilke",
   "claimed": "Blaise Pascal",
   "passed": false,
+  "strength": 7
+ },
+ "the fear of death is the most powerful of all the passions and the most universal it is the very cause of the great wars": {
+  "author": "Thomas Hobbes",
+  "claimed": "Thomas Hobbes",
+  "passed": true,
   "strength": 7
  },
  "the first method for estimating the intelligence of a ruler is to look at the men he has around him": {
@@ -334,6 +346,12 @@
   "claimed": "Immanuel Kant",
   "passed": false,
   "strength": 3
+ },
+ "the life of man is solitary poor nasty brutish and short": {
+  "author": "Thomas Hobbes",
+  "claimed": "Thomas Hobbes",
+  "passed": true,
+  "strength": 8
  },
  "the limits of my language mean the limits of my world": {
   "author": "Ludwig Wittgenstein",

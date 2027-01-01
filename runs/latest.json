@@ -1,18 +1,18 @@
 {
   "pipeline": "philosopher",
-  "ts": "2026-12-31T20:40:37Z",
+  "ts": "2027-01-01T11:42:50Z",
   "mode": "kinetic",
   "status": "ok",
-  "summary": "Generated 1 kinetic reel(s) (Niccolo Machiavelli), uploaded 1",
+  "summary": "Generated 1 kinetic reel(s) (Thomas Hobbes), uploaded 1",
   "metrics": {
     "generated": 1,
     "uploaded": 1,
     "style": "kinetic",
     "philosophers": [
-      "Niccolo Machiavelli"
+      "Thomas Hobbes"
     ],
     "learning": false,
-    "loop_verdict": "ORPHANED - 134 reward rows exist and NONE carry an arm value, so none of them count. They are backfilled history, written before the pipeline recorded which hook it used. Learning starts from zero regardless of how many rows the ledger holds. Separately, 119 rows have insights that are all-zero.",
+    "loop_verdict": "ORPHANED - 134 reward rows exist and NONE carry an arm value, so none of them count. They are backfilled history, written before the pipeline recorded which hook it used. Learning starts from zero regardless of how many rows the ledger holds. Separately, 120 rows have insights that are all-zero.",
     "insights_refreshed": 1
   },
   "budgets": {
