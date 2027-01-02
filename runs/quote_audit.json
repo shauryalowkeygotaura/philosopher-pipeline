@@ -299,6 +299,12 @@
   "passed": true,
   "strength": 7
  },
+ "the desire of the soul is the desire for its own preservation": {
+  "author": "Aristotle",
+  "claimed": "Baruch Spinoza",
+  "passed": false,
+  "strength": 5
+ },
  "the desire of the soul is to be in the presence of the good": {
   "author": "Aristotle",
   "claimed": "Boethius",
@@ -341,6 +347,12 @@
   "passed": true,
   "strength": 8
  },
+ "the history of the world is the history of the development of freedom": {
+  "author": "Karl Marx",
+  "claimed": "Georg Wilhelm Friedrich Hegel",
+  "passed": false,
+  "strength": 8
+ },
  "the idea of time is a necessary condition of all our experience": {
   "author": "Immanuel Kant",
   "claimed": "Immanuel Kant",
@@ -359,6 +371,12 @@
   "passed": true,
   "strength": 8
  },
+ "the mind is the image of the body": {
+  "author": "William James",
+  "claimed": "Baruch Spinoza",
+  "passed": false,
+  "strength": 5
+ },
  "the most beautiful thing we can experience is the mysterious": {
   "author": "Friedrich Nietzsche",
   "claimed": "Friedrich Nietzsche",
@@ -376,6 +394,12 @@
   "claimed": "Fyodor Dostoevsky",
   "passed": false,
   "strength": 7
+ },
+ "the notion of time is the notion of the finite": {
+  "author": "Martin Heidegger",
+  "claimed": "Georg Wilhelm Friedrich Hegel",
+  "passed": false,
+  "strength": 5
  },
  "the only thing that can be said of a man is that he is a man and that he is free": {
   "author": "Jean-Paul Sartre",
